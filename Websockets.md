@@ -19,6 +19,24 @@ Client to server:
 `LO:<reason>`  
 There is no server response - websocket connection will be closed.
 
+# Game flow
+1. Client A sends _Find game request_
+1. Client B sends _Find game request_
+1. Server matches clients A and B
+    * Server sends responses to clients
+1. Server sends _Player start position_ to clients
+1. Server sends _Board data_ and _Player turn_ to clients
+1. Client A/B ask for possible moves for selected figures
+    * Server sends response
+    * This step can be send multiple times - player can change their mind
+1. Client A/B sends move message
+1. Server checks win conditions
+    * If client wins, server sends updated _Game status_ messages to clients
+1. (optional) Client send _Give up_ message
+    * Server sends updated _Game status_ messages to clients
+1. If game has not ended, return to point 5
+
+
 # Game management
 
 ## Find game request
@@ -79,6 +97,11 @@ Response is not required.
 
 ## Getting possible moves
 Client to server:  
-`GM R:<row_number> C:<column_number>`  
+`GM R:<figure_current_row> C:<figure_current_column>`  
 Response:  
 `GMOV: (<row_number>,<column_number>)`
+
+## Performing move
+Client to server:  
+`GM RO:<figure_current_row> CO:<figure_current_column> RN:<figure_new_row> CN:<figure_new_column>`  
+Server sends updated _Board data_ as a response.
