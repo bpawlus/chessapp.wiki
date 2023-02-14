@@ -48,14 +48,21 @@ Response (when game is found):
 ## Giving up game
 Client to server:  
 `GM GO`  
-Response:  
-`todo`
+Server sends _Game over_ as a response.
 
 ## Getting opponent's details
 Client to server:  
 `GM ED`  
 Response:  
 `GMES:User name - <opponent_login> User description - <opponent_description>`
+
+## Game over
+Server to client:  
+`GS: GO [message]`  
+`[message]` has information that can be displayed to player, ex.:  
+`GAME OVER! You lost! Reason: Surrendered by tomek to tomek`  
+  
+Response is not required. 
 
 # Game commands
 
